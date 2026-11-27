@@ -1,0 +1,1055 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <style>
+  :root {
+    --primary: #0F766E;
+    --primary-light: #E6FFFA;
+    --primary-dark: #115E59;
+    --accent: #E0533C;
+    --accent-light: #FFF1EE;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --purple: #7C3AED;
+    --purple-light: #F5F3FF;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sarabun", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app-container {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+    line-height: 1.5;
+  }
+
+  /* Header Card */
+  .trip-header {
+    background: linear-gradient(135deg, #0D5C56 0%, #0F766E 50%, #14B8A6 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .trip-header::after {
+    content: "🇹🇼";
+    position: absolute;
+    right: -10px;
+    bottom: -15px;
+    font-size: 80px;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .trip-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    backdrop-filter: blur(4px);
+  }
+  .trip-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+  .trip-sub {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 16px;
+  }
+  .flight-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .flight-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .flight-pill strong {
+    display: block;
+    font-size: 13px;
+    color: #FFF;
+    margin-bottom: 2px;
+  }
+
+  /* Quick Actions Bar */
+  .quick-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .quick-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .quick-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .quick-btn span.icon {
+    font-size: 18px;
+  }
+
+  /* Day Tabs Navigation */
+  .day-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .day-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .day-tab {
+    flex: 1;
+    min-width: 100px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .day-tab.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+  }
+  .day-tab .tab-day {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .day-tab .tab-date {
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .day-tab .tab-tag {
+    font-size: 10px;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Timeline Container */
+  .tab-content {
+    display: none;
+  }
+  .tab-content.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Day Summary Header */
+  .day-summary-box {
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .day-summary-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .day-summary-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .route-badge {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(15,118,110,0.2);
+    text-align: right;
+  }
+
+  /* Timeline Item */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    bottom: 24px;
+    width: 2px;
+    background: #CBD5E1;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .timeline-node {
+    position: absolute;
+    left: -28px;
+    top: 14px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 3px var(--bg);
+    z-index: 2;
+  }
+  .timeline-node.highlight {
+    background: var(--accent);
+    border-color: #FED7AA;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .cat-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .cat-mrt { background: var(--purple-light); color: var(--purple); }
+  .cat-food { background: var(--amber-light); color: var(--amber); }
+  .cat-spot { background: var(--primary-light); color: var(--primary-dark); }
+  .cat-rest { background: var(--blue-light); color: var(--blue); }
+  .cat-flight { background: var(--accent-light); color: var(--accent); }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  /* Transit / Route detail tag */
+  .transit-box {
+    background: #F1F5F9;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #334155;
+    margin-top: 6px;
+  }
+  .station-code {
+    display: inline-block;
+    color: white;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  .station-red { background: #DC2626; }
+  .station-blue { background: #2563EB; }
+  .station-green { background: #16A34A; }
+  .station-brown { background: #B45309; }
+  .station-purple { background: #8B5CF6; }
+
+  /* Food recommendation pill list */
+  .menu-list {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+  }
+  .menu-list strong {
+    color: var(--amber);
+  }
+
+  .card-tip {
+    margin-top: 8px;
+    background: #FFF7ED;
+    border: 1px solid #FFEDD5;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #9A3412;
+    line-height: 1.5;
+  }
+
+  /* Modal for Hotel Taxi Card */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+  .modal-card {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  .taxi-ch-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .taxi-ch-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1E293B;
+    background: #F8FAFC;
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px dashed #CBD5E1;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .copy-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+  }
+  .close-btn {
+    background: #E2E8F0;
+    color: #475569;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 480px) {
+    .trip-title { font-size: 20px; }
+    .flight-pills { grid-template-columns: 1fr; }
+    .day-tab { min-width: 76px; padding: 8px 4px; }
+    .day-tab .tab-date { font-size: 12.5px; }
+    .card { padding: 12px; }
+  }
+</style>
+
+<div class="app-container">
+
+  <!-- Trip Header -->
+  <header class="trip-header">
+    <div class="trip-tag">✨ Family Travel Itinerary (4 Pax)</div>
+    <h1 class="trip-title">ทริปไต้หวัน ไทเป - เถาหยวน</h1>
+    <div class="trip-sub">2 – 5 ธันวาคม 2026 • แผนเที่ยวแบบครอบครัว เดินสบาย พักผ่อนเต็มที่</div>
+    
+    <div class="flight-pills">
+      <div class="flight-pill">
+        <strong>🛫 ขาไป: พุธ 2 ธ.ค. (TG632)</strong>
+        BKK 08:10 ➔ TPE 12:40 (A350-900)
+      </div>
+      <div class="flight-pill">
+        <strong>🛬 ขากลับ: เสาร์ 5 ธ.ค. (TG635)</strong>
+        TPE 18:50 ➔ BKK 21:45 (B787-8)
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Action Buttons -->
+  <div class="quick-bar">
+    <div class="quick-btn" onclick="openModal('hotelModal')">
+      <span class="icon">🏨</span>
+      <span>การ์ดยื่นแท็กซี่</span>
+    </div>
+    <div class="quick-btn" onclick="openModal('mrtModal')">
+      <span class="icon">🚇</span>
+      <span>ผังสถานีหลัก</span>
+    </div>
+    <div class="quick-btn" onclick="openModal('checklistModal')">
+      <span class="icon">🎒</span>
+      <span>ของต้องเตรียม</span>
+    </div>
+  </div>
+
+  <!-- Day Tabs Navigation -->
+  <div class="day-nav">
+    <div class="day-tab active" onclick="switchDay('d1', this)">
+      <div class="tab-day">Day 1</div>
+      <div class="tab-date">พ. 2 ธ.ค.</div>
+      <div class="tab-tag">CKS & 101</div>
+    </div>
+    <div class="day-tab" onclick="switchDay('d2', this)">
+      <div class="tab-day">Day 2</div>
+      <div class="tab-date">พฤ. 3 ธ.ค.</div>
+      <div class="tab-tag">หลงซาน & เมาคง</div>
+    </div>
+    <div class="day-tab" onclick="switchDay('d3', this)">
+      <div class="tab-day">Day 3</div>
+      <div class="tab-date">ศ. 4 ธ.ค.</div>
+      <div class="tab-tag">ชินเทียนกัง & เหราเหอ</div>
+    </div>
+    <div class="day-tab" onclick="switchDay('d4', this)">
+      <div class="tab-day">Day 4</div>
+      <div class="tab-date">ส. 5 ธ.ค.</div>
+      <div class="tab-tag">Xpark & บินกลับ</div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 1 ==================== -->
+  <div id="d1" class="tab-content active">
+    <div class="day-summary-box">
+      <div class="day-summary-info">
+        <h3>วันแรก: เข้าเมือง & เช็คอินแลนด์มาร์ก</h3>
+        <p>สนามบินเถาหยวน ➔ เช็คอิน ➔ อนุสรณ์สถานเจียงไคเชก ➔ ไทเป 101 ➔ ซีเหมินติง</p>
+      </div>
+      <div class="route-badge">สายสีม่วง ➔ <span style="color:#DC2626">แดง</span></div>
+    </div>
+
+    <div class="timeline">
+      <!-- 12:40 -->
+      <div class="timeline-item">
+        <div class="timeline-node highlight"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 12:40 น.</span>
+            <span class="cat-pill cat-flight">สนามบิน</span>
+          </div>
+          <div class="card-title">ถึงสนามบินเถาหยวน (TPE Terminal 1)</div>
+          <div class="card-sub">ผ่าน ตม. รับกระเป๋า ซื้อบัตร EasyCard / เติมเงิน</div>
+          <div class="transit-box">
+            <span class="station-code station-purple">MRT เถาหยวน</span>
+            ลงชั้นใต้ดิน นั่ง Express สายสีม่วง ปลายทาง Taipei Main Station (160 NTD, 38 นาที)
+          </div>
+        </div>
+      </div>
+
+      <!-- 14:15 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 14:15 น.</span>
+            <span class="cat-pill cat-rest">โรงแรม</span>
+          </div>
+          <div class="card-title">ถึงโรงแรม Mayer Inn (เมเยอร์ อินน์)</div>
+          <div class="card-sub">ใช้ทางออก Z4 (มีลิฟต์) เดินเข้าตึก Asia Plaza Tower ขึ้นชั้น 5 ฝากกระเป๋า</div>
+        </div>
+      </div>
+
+      <!-- 14:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 14:30 น.</span>
+            <span class="cat-pill cat-food">มื้อกลางวัน</span>
+          </div>
+          <div class="card-title">บะหมี่เนื้อ Liang Pin Beef Noodles</div>
+          <div class="card-sub">ร้านอยู่ใกล้โรงแรม ทานรองท้องร้อนๆ ให้ชื่นใจหลังเดินทาง</div>
+        </div>
+      </div>
+
+      <!-- 15:15 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 15:15 น.</span>
+            <span class="cat-pill cat-spot">ไฮไลท์</span>
+          </div>
+          <div class="card-title">อนุสรณ์สถานเจียงไคเชก (CKS Memorial Hall)</div>
+          <div class="card-sub">ชมความยิ่งใหญ่อลังการ และพิธีเปลี่ยนเวรทหารต้นชั่วโมง (รอบ 16:00 น.)</div>
+          <div class="transit-box">
+            <span class="station-code station-red">R10 ➔ R08</span>
+            MRT สายสีแดง ลง CKS Memorial Hall ทางออก 5 (20 NTD)
+          </div>
+          <div class="menu-list">
+            🧋 <strong>จุดแวะพักขา:</strong> ร้าน <em>Chun Shui Tang</em> ชานมไข่มุกต้นตำรับเจ้าแรกของโลก
+          </div>
+        </div>
+      </div>
+
+      <!-- 16:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 16:30 น.</span>
+            <span class="cat-pill cat-spot">ชมวิว</span>
+          </div>
+          <div class="card-title">ตึกไทเป 101 & หมู่บ้านสี่ซื่อหนานชุน (Sisinan)</div>
+          <div class="card-sub">ถ่ายรูปมุมมหาชนคู่ตึกไทเป 101 ในบรรยากาศแสงเย็นทไวไลท์</div>
+          <div class="transit-box">
+            <span class="station-code station-red">R08 ➔ R03</span>
+            MRT สายสีแดง ปลายทาง Taipei 101/WTC ทางออก 2 (20 NTD, 5 สถานี)
+          </div>
+        </div>
+      </div>
+
+      <!-- 17:30 - 18:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 17:30 - 18:00 น.</span>
+            <span class="cat-pill cat-rest">พักผ่อน</span>
+          </div>
+          <div class="card-title">กลับโรงแรม Mayer Inn • Check-in ห้องพัก</div>
+          <div class="card-sub">นั่ง MRT สายสีแดงตรงกลับ Taipei Main (Exit Z4) พักขา ล้างหน้าเอนหลัง 1 ชั่วโมง</div>
+        </div>
+      </div>
+
+      <!-- 19:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 19:00 น.</span>
+            <span class="cat-pill cat-food">ตลาดกลางคืน</span>
+          </div>
+          <div class="card-title">ถนนคนเดินซีเหมินติง (Ximending Night Market)</div>
+          <div class="card-sub">ช็อปปิ้งเบาๆ และชิมบะหมี่อาจงเจ้าดัง (ถ้ายังเดินไหว)</div>
+          <div class="transit-box">
+            <span class="station-code station-blue">BL12 ➔ BL11</span>
+            MRT สายสีน้ำเงิน 1 สถานี หรือเดินสบายๆ 12-15 นาที
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 2 ==================== -->
+  <div id="d2" class="tab-content">
+    <div class="day-summary-box">
+      <div class="day-summary-info">
+        <h3>วันที่สอง: เสริมสิริมงคล & ชมวิวเขาเมาคง</h3>
+        <p>วัดหลงซาน ➔ ข้าวหมูพะโล้ ➔ กระเช้าเมาคงจิบชา ➔ ชาบูหม่าล่า New Mala</p>
+      </div>
+      <div class="route-badge"><span style="color:#2563EB">น้ำเงิน</span> ➔ <span style="color:#B45309">น้ำตาล</span></div>
+    </div>
+
+    <div class="timeline">
+      <!-- 08:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 08:00 น.</span>
+            <span class="cat-pill cat-food">อาหารเช้า</span>
+          </div>
+          <div class="card-title">ร้าน GAN MEI ALLEY ย่าน Ximen</div>
+          <div class="card-sub">MRT สายสีน้ำเงินลง Ximen (BL11) ทางออก 6 เดินเข้าซอย Kunming St.</div>
+          <div class="menu-list">
+            🍳 <strong>เมนูเด็ด:</strong> โรตีต้นหอมไข่, หมั่นโถว, น้ำเต้าหู้, เสี่ยวหลงเปากระทะร้อน *(สั่งพอชิม เผื่อท้องมื้อสิบโมง)*
+          </div>
+        </div>
+      </div>
+
+      <!-- 08:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node highlight"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 08:30 น.</span>
+            <span class="cat-pill cat-spot">ไหว้พระ</span>
+          </div>
+          <div class="card-title">วัดหลงซาน (Longshan Temple)</div>
+          <div class="card-sub">วัดเก่าแก่ศักดิ์สิทธิ์คู่บ้านคู่เมือง ขอพรสุขภาพและความโชคดีให้ครอบครัว</div>
+          <div class="transit-box">
+            <span class="station-code station-blue">BL11 ➔ BL10</span>
+            MRT ปลายทาง Dingpu ลง Longshan Temple ทางออก 1 เดินผ่าน Bangka Park
+          </div>
+        </div>
+      </div>
+
+      <!-- 10:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 10:30 น.</span>
+            <span class="cat-pill cat-food">มิชลินไกด์</span>
+          </div>
+          <div class="card-title">WANG’S BROTH & ซุปกระดูกหมูตุ๋นยาจีนไป่จ้า</div>
+          <div class="card-sub">เดินจากวัดเข้าตลาด Huaxi Street Night Market (ล็อก 153)</div>
+          <div class="menu-list">
+            🍚 <strong>WANG'S BROTH:</strong> ข้าวหน้าหมูพะโล้เข้มข้น, ซุปหมูสับดอง, เต้าหู้และไข่เป็ดพะโล้<br>
+            🍲 <strong>ร้านไป่จ้า:</strong> ซุปกระดูกหมูตุ๋นยาจีนร้อนๆ บำรุงร่างกายผู้ใหญ่
+          </div>
+        </div>
+      </div>
+
+      <!-- 12:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 12:00 - 15:00 น.</span>
+            <span class="cat-pill cat-spot">พักผ่อนชมวิว</span>
+          </div>
+          <div class="card-title">กระเช้าลอยฟ้าเมาคง (Maokong Gondola) & จิบชา</div>
+          <div class="card-sub">นั่งกระเช้าชมวิวทิวเขาไทเป แวะนั่งร้านชารับลมหนาวบนยอดเขาเมาคง</div>
+          
+          <!-- Route change explained in detail as requested -->
+          <div class="transit-box">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom: 6px;">
+              <span class="station-code station-blue">BL10 หลงซาน</span> ➔ 
+              <span class="station-code station-blue">BL15 Zhongxiao Fuxing</span> ➔ 
+              <span class="station-code station-brown">BR10 ➔ BR01 Taipei Zoo</span>
+            </div>
+            <div style="font-size: 11.5px; line-height: 1.6; color: #475569;">
+              1. จาก <strong>BL10 (Longshan Temple)</strong> นั่งสายสีน้ำเงินมุ่งหน้า Nangang ไปลงที่สถานี <strong>BL15 (Zhongxiao Fuxing)</strong> (20 NTD, 5 สถานี)<br>
+              2. ที่สถานี <strong>Zhongxiao Fuxing</strong> เดินเปลี่ยนสายไปขึ้นสายสีน้ำตาล <strong>BR10</strong><br>
+              3. นั่งสายสีน้ำตาลไปสุดสายที่สถานี <strong>BR01 (Taipei Zoo)</strong> (30 NTD) แล้วเดินต่อตามป้ายไปขึ้นกระเช้าเมาคง (300 NTD)
+            </div>
+          </div>
+
+          <div class="card-tip">
+            🫖 <strong>ขากลับ (ไป Ximen กินชาบู):</strong><br>
+            นั่งสายสีน้ำตาลจาก <strong>BR01 (Taipei Zoo)</strong> ➔ ลง <strong>BR10</strong> แล้วเปลี่ยนเป็นสายสีน้ำเงิน <strong>BL15</strong> ➔ นั่งตรงไปลง <strong>BL11 (Ximen Exit 6)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 16:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 16:00 น.</span>
+            <span class="cat-pill cat-food">มื้อเย็นจัดเต็ม</span>
+          </div>
+          <div class="card-title">New Mala Hot Pot (Ximen)</div>
+          <div class="card-sub">บุฟเฟต์ชาบูหม่าล่าเนื้อพรีเมียม ซีฟู้ด ไอศกรีมไม่อั้น</div>
+          <div class="card-tip">
+            ⚠️ <em>ข้อแนะนำ:</em> ควรจองคิวออนไลน์ล่วงหน้าผ่านระบบ inline จะได้ไม่ต้องยืนรอคิว
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 3 ==================== -->
+  <div id="d3" class="tab-content">
+    <div class="day-summary-box">
+      <div class="day-summary-info">
+        <h3>วันที่สาม: นูกัตเจ้าดัง & ธรรมชาติหยางหมิงซาน</h3>
+        <p>L’ATELIER LOTUS ➔ ชินเทียนกัง ➔ ถนนชิคๆ Chifeng ➔ ตลาดเหราเหอ</p>
+      </div>
+      <div class="route-badge">Uber ➔ <span style="color:#16A34A">สายสีเขียว</span></div>
+    </div>
+
+    <div class="timeline">
+      <!-- 07:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node highlight"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 07:30 - 08:00 น.</span>
+            <span class="cat-pill cat-spot">ภารกิจของฝาก</span>
+          </div>
+          <div class="card-title">ซื้อขนมนูกัต L’ATELIER LOTUS (ถุงเขียว)</div>
+          <div class="card-sub">ย่าน Dongmen ร้านเปิด 09:00 น. มีคิวจำกัดต่อวัน</div>
+          <div class="card-tip">
+            🏃‍♂️ <strong>ทริคแนะนำ:</strong> ให้ตัวแทนวัยรุ่นไปต่อคิวซื้อแต่เช้า ส่วนผู้ใหญ่นอนพักผ่อนสบายๆ ที่โรงแรม
+          </div>
+        </div>
+      </div>
+
+      <!-- 09:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 09:30 น.</span>
+            <span class="cat-pill cat-food">อาหารเช้า</span>
+          </div>
+          <div class="card-title">รวมตัวทานมื้อเช้า 27 Charcoal Toast</div>
+          <div class="card-sub">โทสต์ปิ้งเตาถ่านหอมกรุ่น ใกล้โรงแรม Mayer Inn</div>
+        </div>
+      </div>
+
+      <!-- 10:15 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 10:15 - 12:30 น.</span>
+            <span class="cat-pill cat-spot">ธรรมชาติ</span>
+          </div>
+          <div class="card-title">ทุ่งหญ้าชินเทียนกัง (Qingtiangang), หยางหมินซาน</div>
+          <div class="card-sub">ชมวิวทุ่งหญ้าบนภูเขา สายหมอก และฝูงควายป่า เดินถ่ายรูปตามกำลังขา</div>
+          <div class="transit-box">
+            🚗 เรียก Uber จากโรงแรมยิงตรงขึ้นยอดเขา (~45-50 นาที สะดวกที่สุดสำหรับ 4 คน)
+          </div>
+          <div class="card-tip">
+            🧥 บนเขาเดือน ธ.ค. ลมแรงและอากาศเย็นจัด ควรพกเสื้อกันลมและหมวกคลุมศีรษะ
+          </div>
+        </div>
+      </div>
+
+      <!-- 13:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 13:00 น.</span>
+            <span class="cat-pill cat-food">มื้อบ่าย</span>
+          </div>
+          <div class="card-title">บะหมี่ทะเล เมี่ยนเซี่ยนติง (面線町) ย่าน Zhongshan</div>
+          <div class="card-sub">ถนน Chifeng St. ซอย Lane 49 ลำดับ 25 บะหมี่ซีฟู้ดเครื่องแน่นระดับพรีเมียม</div>
+          <div class="transit-box">
+            🚗 เรียก Uber จากบนเขาลงมาส่งที่ Chifeng St. ได้เลย
+          </div>
+        </div>
+      </div>
+
+      <!-- 15:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 15:00 - 17:00 น.</span>
+            <span class="cat-pill cat-rest">พักผ่อน</span>
+          </div>
+          <div class="card-title">กลับโรงแรม Mayer Inn พักผ่อนเอนหลัง</div>
+          <div class="card-sub">นั่ง MRT สายสีแดงจาก Zhongshan กลับ Taipei Main 1 สถานี พักฟื้นกำลังขา</div>
+        </div>
+      </div>
+
+      <!-- 17:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 17:30 น.</span>
+            <span class="cat-pill cat-food">ตลาดกลางคืน</span>
+          </div>
+          <div class="card-title">ตลาดกลางคืนเหราเหอ (Raohe Night Market)</div>
+          <div class="card-sub">เดินตลาดกลางคืนทางตรงเดินง่าย แวะไหว้พระวัด Ciyou หน้าตลาด</div>
+          <div class="transit-box">
+            <span class="station-code station-green">G14 ➔ G19</span>
+            MRT สายสีเขียวสุดทาง Songshan ทางออก 5 ตลาดอยู่หน้าสถานี
+          </div>
+          <div class="menu-list">
+            🥟 <strong>ของกินห้ามพลาด:</strong> ซาลาเปาอบโอ่ง Fuzhou Black Pepper Bun (หอมพริกไทย กรอบนอกนุ่มใน)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAY 4 ==================== -->
+  <div id="d4" class="tab-content">
+    <div class="day-summary-box">
+      <div class="day-summary-info">
+        <h3>วันสุดท้าย: โลกใต้ทะเล Xpark & เดินทางกลับ</h3>
+        <p>HSR ไปเถาหยวน ➔ ฝากกระเป๋า ➔ Xpark ➔ ทานมื้อเที่ยง ➔ สนามบิน TPE</p>
+      </div>
+      <div class="route-badge">HSR (19 นาที) ➔ <span style="color:#8B5CF6">MRT เถาหยวน</span></div>
+    </div>
+
+    <div class="timeline">
+      <!-- 09:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 09:00 น.</span>
+            <span class="cat-pill cat-rest">เช็คเอาท์</span>
+          </div>
+          <div class="card-title">Check-out โรงแรม Mayer Inn</div>
+          <div class="card-sub">ลากกระเป๋าลงสถานี Taipei Main Station เตรียมขึ้นรถไฟความเร็วสูง</div>
+        </div>
+      </div>
+
+      <!-- 09:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 09:30 น.</span>
+            <span class="cat-pill cat-mrt">รถไฟความเร็วสูง</span>
+          </div>
+          <div class="card-title">นั่ง HSR ไปสถานีเถาหยวน (HSR Taoyuan)</div>
+          <div class="card-sub">รวดเร็วและนุ่มนวลที่สุด ใช้เวลาเพียง 19 นาที ถึงสถานี Taoyuan</div>
+        </div>
+      </div>
+
+      <!-- 10:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node highlight"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 10:00 น.</span>
+            <span class="cat-pill cat-spot">จุดพักกระเป๋า</span>
+          </div>
+          <div class="card-title">ฝากกระเป๋าเดินทางที่ล็อกเกอร์</div>
+          <div class="card-sub">ฝากที่ล็อกเกอร์ในสถานี HSR Taoyuan หรือล็อกเกอร์ห้าง Gloria Outlets ข้างกัน</div>
+        </div>
+      </div>
+
+      <!-- 10:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 10:30 - 13:30 น.</span>
+            <span class="cat-pill cat-spot">ไฮไลท์ปิดทริป</span>
+          </div>
+          <div class="card-title">เที่ยว Xpark Aquarium & มื้อเที่ยง Gloria Outlets</div>
+          <div class="card-sub">พิพิธภัณฑ์สัตว์น้ำมาตรฐานญี่ปุ่น แอร์เย็นฉ่ำ เดินสบาย มีที่นั่งพักเยอะ เหมาะกับทุกวัย</div>
+          <div class="menu-list">
+            🍱 ทานมื้อเที่ยงที่ศูนย์อาหารห้าง Gloria Outlets มีร้านอาหารให้เลือกหลากหลาย
+          </div>
+        </div>
+      </div>
+
+      <!-- 15:00 -->
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 15:00 น.</span>
+            <span class="cat-pill cat-mrt">เดินทางไปสนามบิน</span>
+          </div>
+          <div class="card-title">รับกระเป๋า นั่ง MRT เถาหยวนสู่สนามบิน</div>
+          <div class="card-sub">ขึ้น MRT จากสถานี A18 (Taoyuan HSR) ➔ ลงสถานี A12 (Airport Terminal 1)</div>
+          <div class="transit-box">
+            <span class="station-code station-purple">A18 ➔ A12</span>
+            ใช้เวลาประมาณ 15-20 นาที รวดเร็ว ไม่ต้องกังวลเรื่องรถติด
+          </div>
+        </div>
+      </div>
+
+      <!-- 15:30 -->
+      <div class="timeline-item">
+        <div class="timeline-node highlight"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="time-badge">🕒 15:30 - 18:50 น.</span>
+            <span class="cat-pill cat-flight">การบินไทย</span>
+          </div>
+          <div class="card-title">ถึงสนามบินเถาหยวน Terminal 1 เช็คอิน TG635</div>
+          <div class="card-sub">โหลดกระเป๋า เดินช็อปปิ้ง Duty Free รอขึ้นเครื่อง 18:50 น. ถึงไทย 21:45 น. โดยสวัสดิภาพ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal 1: Hotel Taxi Card -->
+<div id="hotelModal" class="modal-overlay" onclick="closeModal('hotelModal')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="taxi-ch-title">🚖 ยื่นให้คนขับแท็กซี่ดูเพื่อกลับโรงแรม</div>
+    <div class="taxi-ch-text" id="hotelAddress">
+      請載我到：<br>
+      <strong>台北市中正區忠孝西路一段50號</strong><br>
+      <span style="font-size:16px; color:#64748B;">(亞洲廣場大樓 / Mayer Inn 5樓)</span>
+    </div>
+    <div style="font-size:12px; color:#64748B; margin-bottom:16px;">
+      Mayer Inn เมเยอร์ อินน์ • ตึก Asia Plaza Tower ชั้น 5 ตรงข้ามสถานี Taipei Main Station
+    </div>
+    <button class="copy-btn" onclick="copyText('台北市中正區忠孝西路一段50號 (亞洲廣場大樓)')">📋 คัดลอกที่อยู่</button>
+    <button class="close-btn" onclick="closeModal('hotelModal')">ปิด</button>
+  </div>
+</div>
+
+<!-- Modal 2: MRT Quick Guide -->
+<div id="mrtModal" class="modal-overlay" onclick="closeModal('mrtModal')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="taxi-ch-title">🚇 สถานีสำคัญประจำทริป</div>
+    <div style="text-align: left; font-size: 13px; line-height: 1.8; margin-bottom: 16px;">
+      <div>🔴 <strong>R10 Taipei Main Station:</strong> โรงแรม Mayer Inn (ออก Z4 มีลิฟต์)</div>
+      <div>🔴 <strong>R08 CKS Memorial Hall:</strong> เจียงไคเชก / ชานม Chun Shui Tang (ออก 5)</div>
+      <div>🔴 <strong>R03 Taipei 101/WTC:</strong> ตึก 101 / หมู่บ้านสี่ซื่อหนานชุน (ออก 2)</div>
+      <div>🔵 <strong>BL11 Ximen:</strong> ซีเหมินติง / ชาบู New Mala (ออก 6)</div>
+      <div>🔵 <strong>BL10 Longshan Temple:</strong> วัดหลงซาน / ข้าวหมูพะโล้ Wang's (ออก 1)</div>
+      <div>🔵 <strong>BL15 Zhongxiao Fuxing:</strong> สถานีเชื่อมต่อสายสีน้ำเงิน ↔ สีน้ำตาล (BR10)</div>
+      <div>🟤 <strong>BR01 Taipei Zoo:</strong> สถานีกระเช้าลอยฟ้าเมาคง (Maokong Gondola)</div>
+      <div>🟢 <strong>G19 Songshan:</strong> ตลาดกลางคืนเหราเหอ (ออก 5)</div>
+      <div>🟣 <strong>A18 Taoyuan HSR:</strong> Xpark Aquarium / Gloria Outlets</div>
+      <div>🟣 <strong>A12 Airport T1:</strong> สนามบินเถาหยวน (การบินไทย)</div>
+    </div>
+    <button class="close-btn" onclick="closeModal('mrtModal')">ปิดหน้าต่าง</button>
+  </div>
+</div>
+
+<!-- Modal 3: Checklist -->
+<div id="checklistModal" class="modal-overlay" onclick="closeModal('checklistModal')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="taxi-ch-title">🎒 สิ่งของจำเป็นสำหรับครอบครัว</div>
+    <div style="text-align: left; font-size: 13px; line-height: 1.9; margin-bottom: 16px;">
+      <div>✅ <strong>เสื้อกันลม + หมวกไหมพรม:</strong> บนหยางหมินซาน & เขาเมาคงลมเย็น</div>
+      <div>✅ <strong>ร่มพับ / เสื้อกันฝนเบา:</strong> อากาศไต้หวันต้น ธ.ค. อาจมีละอองฝน</div>
+      <div>✅ <strong>บัตร EasyCard:</strong> เติมเงินคนละ 500-800 NTD แตะขึ้นรถและซื้อของ 7-11</div>
+      <div>✅ <strong>รองเท้าเดินสบาย:</strong> แม้จะคุมระยะทาง แต่สถานีรถไฟยังต้องเดินพอสมควร</div>
+      <div>✅ <strong>ยาสามัญประจำตัวผู้สูงอายุ:</strong> ยาแก้ปวดเมื่อย ยาลม ยาแก้แพ้</div>
+    </div>
+    <button class="close-btn" onclick="closeModal('checklistModal')">เข้าใจแล้ว</button>
+  </div>
+</div>
+
+<script>
+  function switchDay(dayId, tabElement) {
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(el => el.classList.remove('active'));
+
+    const tabs = document.querySelectorAll('.day-tab');
+    tabs.forEach(el => el.classList.remove('active'));
+
+    const target = document.getElementById(dayId);
+    if (target) target.classList.add('active');
+    if (tabElement) tabElement.classList.add('active');
+  }
+
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.add('active');
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.classList.remove('active');
+  }
+
+  function copyText(str) {
+    navigator.clipboard.writeText(str).then(() => {
+      alert("คัดลอกที่อยู่ภาษาจีนเรียบร้อยครับ! สามารถนำไปเปิดใน Google Maps หรือยื่นให้แท็กซี่ได้เลย");
+    }).catch(err => {
+      prompt("คัดลอกที่อยู่นี้ได้เลยครับ:", str);
+    });
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {}, 150);
+  });
+</script>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
